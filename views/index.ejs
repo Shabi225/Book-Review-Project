@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<mata name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <h1>Book Reviews</h1>
+    <!-- views/search.ejs -->
+    <div class="top-bar">
+    <div class="searchBox">
+      <form method="GET" action="/">
+        <input type="text" id="book-search" name="q" placeholder="Search books..." autocomplete="off" />
+        <button id="submit" type="submit">Submit</button>
+      </form>
+    </div>
+    <div>
+    <label for="sort">Sort by:</label>
+    <select name="sort" id="sort" onchange="window.location='/?sort='+this.value">
+    <option value="Title"   <%= currentSort === 'Title' ? 'selected' : '' %>>Title</option>
+    <option value="Rating"  <%= currentSort === 'Rating' ? 'selected' : '' %>>Rating</option>
+    <option value="Recency" <%= currentSort === 'Recency' ? 'selected' : '' %>>Recency</option>
+    </select>
+    <button id="submit" type="submit">Apply</button>
+    </div>
+    <ul id="suggestions"></ul>
+
+    <script>
+    const input = document.getElementById('book-search');
+    const list = document.getElementById('suggestions');
+    let controller;
+
+    input.addEventListener('input', async (e) => {
+    const term = e.target.value.trim();
+    list.innerHTML = '';
+    if (!term) return;
+
+    // optional: abort previous request
+    if (controller) controller.abort();
+    controller = new AbortController();
+
+    try {
+      const res = await fetch(
+        `https://openlibrary.org/search.json?q=${encodeURIComponent(term)}&limit=10`,
+        { signal: controller.signal }
+      );
+      const data = await res.json();
+
+      const docs = data.docs || [];
+      docs.slice(0, 10).forEach(d => {
+        const li = document.createElement('li');
+        const title = d.title || 'Untitled';
+        const author = (d.author_name && d.author_name[0]) || '';
+        li.textContent = author ? `${title} — ${author}` : title;
+        li.addEventListener('click', () => {
+          input.value = title;
+          list.innerHTML = '';
+        });
+        list.appendChild(li);
+      });
+    } catch (err) {
+      // ignore abort errors
+      if (err.name !== 'AbortError') {
+        console.error(err);
+      }
+    }
+    });
+    </script>
+    </div>
+<div class="container-grid">
+  <% (locals.books).forEach((book)=>{ %>
+  <div class="container">
+      <img src="//covers.openlibrary.org/b/id/<%= book.cover_id %>-L.jpg"
+          srcset="//covers.openlibrary.org/b/id/<%= book.cover_id %>-L.jpg 2x" alt="Book cover" width="90%">
+      <h3><%= book.title %></h3>
+      <p><%=average_rating_map[book.book_id] %></p>
+      <div class="butns">
+      <a href="/books/<%= book.book_id %>/review" class="btn btn-reviews">Reviews</a>
+      <form action="/delete/<%= book.book_id %>?_method=DELETE"
+          method="POST"
+          style="display:inline;">
+          <button class="delete" type="submit">Delete</button>
+      </form>
+      </div>
+  </div>
+  <% }) %>
+</div>    
+
+  <div class="add-button-wrapper">
+  <a href="/new" class="add-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+      <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3z"/>
+    </svg>
+  </a>
+  </div>
+
+</body>
+</html>

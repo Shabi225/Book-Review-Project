@@ -1,0 +1,319 @@
+/* Page basics */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6fb; /* light, sober */ 
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Title bar */
+h1 {
+  display: block;
+  background-color: #4b6cb7;
+  color: #ffffff;
+  padding: 16px 24px;
+  border-radius: 8px;
+  margin: 0 0 20px 0;
+}
+
+/* Top controls: search on left, sort on right */
+.top-bar {
+  display: flex;
+  justify-content: space-between; /* left & right */ 
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+  background-color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+}
+
+.searchBox,
+.sortBox {
+  padding: 10px 14px;
+  flex: 1 ;
+}
+
+.searchBox {
+  margin-right: 0px;
+}
+
+.sortBox {
+  margin-left: 10px;
+  text-align: right;
+}
+
+searchBox input[type="text"],
+.searchBox button,
+.sortBox select,
+.sortBox button {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.searchBox input[type="text"] {
+  width: 70%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cfd4e0;
+  margin-right: 8px;
+}
+
+#suggestions {
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  border-radius: 6px;
+}
+
+#suggestions li {
+  padding: 6px 8px;
+  background-color: #f8f9ff;
+  cursor: pointer;
+}
+
+#suggestions li + li {
+  border-top: 1px solid #e0e4f0;
+}
+
+#suggestions li:hover {
+  background-color: #e4e8ff;
+}
+
+.butns{
+  display: flex;
+  flex: 1;
+  width: 100%;
+  gap:10px;
+  align-items: center;
+
+}
+
+/* Generic button style */
+button,
+.btn {
+  background-color: #4b6cb7;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+} 
+
+button:hover,
+.btn:hover {
+  background-color: #3b54a0;
+}
+
+button.delete {
+  background-color: #d9534f;
+}
+
+button.delete:hover {
+  background-color: #c0392b;
+}
+
+.btn-reviews {
+  background-color: #5cb85c;
+  height: 14px;
+  width: 52px;
+  margin-left: 15px;
+}
+
+.btn-reviews:hover {
+  background-color: #449d44;
+}
+.container-grid{
+  display: grid;
+  grid-template-columns: 240px 240px 240px 240px 240px 240px;
+  margin-bottom: 15px;
+}
+
+/* Tile layout for book containers */
+.tiles {
+  display: flex;
+  flex-wrap: wrap;              /* multiple rows */ 
+  gap: 20px;                    /* constant gaps */
+  margin-top: 20px;
+}
+
+.container {
+  background-color: #ffffff;    /* light container */
+  border-radius: 12px;          /* rounded corners */ 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  padding: 12px;
+  width: 220px;                 /* tile width */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 10px 10px;
+}
+
+.container img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.container h3 {
+  font-size: 16px;
+  margin: 6px 0 4px 0;
+  text-align: center;
+}
+
+.container p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.container .btn-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+  margin-top: auto;   /* push buttons to bottom */
+}
+
+/* Big + button at bottom-left */
+.add-button-wrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+}
+
+.add-button-wrapper button {
+  background-color: green;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.add-button-wrapper svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Small fix for duplicate IDs */
+#submit {
+  margin-left: 6px;
+}
+
+    /* ---------- RESPONSIVE STYLES ---------- */
+
+/* Medium screens: tablets (≤ 900px) */
+@media (max-width: 900px) {
+  body {
+    padding: 16px;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .searchBox,
+  .sortBox {
+    margin: 0;                 /* remove side margins on narrow screens */
+    text-align: left;
+  }
+
+  .searchBox input[type="text"] {
+    width: 100%;
+    margin: 0 0 8px 0;
+    box-sizing: border-box;
+  }
+
+  .tiles {
+    justify-content: center;   /* center tiles on medium screens */ 
+  }
+
+  .container {
+    width: 260px;              /* give card a bit more width */
+  }
+}
+
+/* Small screens: phones (≤ 600px) */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 20px;
+    padding: 12px 16px;
+  }
+
+  .top-bar {
+    margin-bottom: 14px;
+  }
+
+  .searchBox,
+  .sortBox {
+    padding: 8px 10px;
+  }
+
+  .tiles {
+    flex-direction: column;    /* stack tiles vertically */ 
+    align-items: center;
+    gap: 14px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  button,
+  .btn {
+    width: 100%;               /* full-width buttons for easy tap */ 
+    text-align: center;
+  }
+
+  .container .btn-row {
+    flex-direction: column;
+  }
+
+  .add-button-wrapper {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .add-button-wrapper button {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* Extra small screens: very narrow phones (≤ 400px) */
+@media (max-width: 400px) {
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    max-width: 100%;
+  }
+
+  .searchBox input[type="text"] {
+    font-size: 14px;
+  }
+
+  button,
+  .btn {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+}
+
+  

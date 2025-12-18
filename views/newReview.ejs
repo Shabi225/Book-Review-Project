@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<mata name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<link rel="stylesheet" href="/styles/review.css">
+</head>
+<body>
+  <div class="container">
+
+  <% if (locals.review) { %>
+    <form id="editForm" method="post" action="/review/<%=review.review_id%>?_method=PATCH">
+      <h2>Edit Review</h2>
+      <input type="number" name="rating" value="<%=review.rating %>">
+      <textarea name="content" rows="10"><%=review.review_text%></textarea>
+      <button class="full-width" type="submit">Submit</button>
+    </form>
+    <% } else {%>
+      <form id="newPostForm" method="post" action="/newReview/<%= bookId %>">
+        <h2>New Review</h2>
+        <input type="number" name="rating" placeholder="Rating" required>
+        <textarea name="content" placeholder="Content" required rows="10"></textarea>
+        <button class="full-width" type="submit">Submit</button>
+      </form>
+      <% } %>
+
+  </div>
+</body>
+</html>
+</div>

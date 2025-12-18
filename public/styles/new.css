@@ -1,0 +1,93 @@
+
+/* new.css */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;   /* center horizontally */
+  align-items: center;       /* center vertically */
+  background-color: #1f1f2e; /* dark background */
+  font-family: Arial, sans-serif;
+}
+
+/* main container */
+.searchBox {
+  background-color: #e6e6fa;   /* light lavender */  /* [web:82][web:91] */
+  border-radius: 12px;         /* rounded edges */   /* [web:77][web:80] */
+  padding: 20px;
+  width: 90%;
+  max-width: 500px;
+}
+
+/* everything inside left aligned and on new line */
+.searchBox label,
+.searchBox input,
+.searchBox button,
+.searchBox ul,
+.searchBox li {
+  display: block;              /* new line for each */  /* [web:83][web:89][web:95] */
+  width: 100%;
+}
+
+.searchBox label {
+  margin-top: 10px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #222;
+}
+
+.searchBox input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 8px;
+}
+
+/* suggestions list */
+#suggestions {
+  list-style-type: none;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: #fff;
+}
+
+#suggestions li {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+#suggestions li:hover {
+  background-color: #f0f0f0;
+}
+
+/* submit button styling */
+#submit {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background-color: #4b0082;   /* dark purple */
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#submit:hover {
+  background-color: #37105f;
+}
+
+/* small screens */
+@media (max-width: 480px) {
+  .searchBox {
+    padding: 16px;
+  }
+}

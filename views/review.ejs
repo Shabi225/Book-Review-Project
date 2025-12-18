@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<mata name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<link rel="stylesheet" href="/styles/review.css">
+</head>
+<body>
+    <div class="container">
+    <h1>Reviews</h1>
+    <h2><%=book.title%></h2>
+    <a id="newPostBtn" href="/newReview/<%= book.book_id %>">New Review</a>
+
+    <ul id="postsList">
+      <% reviews.forEach(review=> { %>
+        <li>
+          
+          <p>
+            <%=review.review_text%>
+          </p>
+          <small>Rating :
+            <%=review.rating %>
+          </small>
+          <small>By: <%=review.review_date%> </small>
+          <a class="edit" href="/edit/<%= review.review_id %>">Edit</a>
+          <form action="/review/<%= review.review_id %>?_method=DELETE"
+          method="POST"
+          style="display:inline;">
+          <button class="delete" type="submit">Delete</button>
+          </form>
+
+        </li>
+        <% }); %>
+    </ul>
+  </div>
+</body>
+</html>

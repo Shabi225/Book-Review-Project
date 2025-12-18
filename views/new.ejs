@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<mata name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<link rel="stylesheet" href="/styles/new.css">
+</head>
+<body>
+    <form action="/new" method="post">
+    <div class="searchBox">
+    <h1>Insert New Book</h1>
+    <label >Book Name</label>
+    <input type="text" id="book-title" name="bookName" placeholder="Search books..." autocomplete="off" />
+    <label>Author Name</label>
+    <input type="text" id="book-author" name="author" placeholder="Author" />
+    <label>Cover ID </label>
+    <input type="text" id="book-cover" name="coverId" placeholder="Cover ID" />
+    <button id="submit" type="submit">Submit</button>
+    <ul id="suggestions"></ul>
+
+    <script>
+    const inputTitle  = document.getElementById('book-title');
+    const inputAuthor = document.getElementById('book-author');
+    const inputCover  = document.getElementById('book-cover');
+    const list        = document.getElementById('suggestions');
+    let controller;
+
+    inputTitle.addEventListener('input', async (e) => {
+    const term = e.target.value.trim();
+    list.innerHTML = '';
+    if (!term) return;
+
+    if (controller) controller.abort();
+    controller = new AbortController();
+
+    try {
+      const res = await fetch(
+        `https://openlibrary.org/search.json?q=${encodeURIComponent(term)}&limit=10`,
+        { signal: controller.signal }
+      );
+      const data = await res.json();
+      const docs = data.docs || [];   // contains title, author_name, cover_i etc. [web:41][web:61]
+
+      docs.slice(0, 10).forEach(d => {
+        const title  = d.title || 'Untitled';
+        const author = (d.author_name && d.author_name[0]) || '';
+        const cover  = d.cover_i != null ? d.cover_i : '';
+
+        const li = document.createElement('li');
+        li.textContent = author ? `${title} — ${author}` : title;
+
+        // store data on the element
+        li.dataset.title  = title;
+        li.dataset.author = author;
+        li.dataset.cover  = cover;
+
+        li.addEventListener('click', () => {
+          inputTitle.value  = li.dataset.title;
+          inputAuthor.value = li.dataset.author;
+          inputCover.value  = li.dataset.cover;
+          list.innerHTML = '';
+        });
+
+        list.appendChild(li);
+      });
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        console.error(err);
+      }
+    }
+  });
+    </script>
+
+    </div>
+    </form>
+</body>
+</html>
