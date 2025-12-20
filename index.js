@@ -21,10 +21,7 @@ app.use(bodyParser.urlencoded({extended:true}));
 app.use(express.static("public"));
 app.use(methodOverride("_method"));
 
-/*async function averageRating() {
-    const rating=await db.query("SELECT AVG(rating) FROM book_reviews JOIN books on books.book_id=book_reviews.book_id WHERE title=$1;",[title]);
-    return rating;
-}*/
+
 
 async function averageRatingFor(title) {
   const result = await db.query(
@@ -137,18 +134,6 @@ app.get("/edit/:review_id", async (req, res) => {
   res.render("newReview.ejs", { bookId: review.book_id, review });
 });
 
-
-/*app.get("/",async(req,res)=>{
-    if(req.body.sort==="Title"){
-        books=await db.query("SELECT * FROM books ORDER BY title ASC");
-        title=books.title;
-        res.render("index.ejs",{books:books,average_rating:averageRating()})
-    }
-    books=await db.query("SELECT * FROM books");
-    title=books.title;
-    res.render("index.ejs",{books:books,average_rating:averageRating()});
-})
-*/
 app.post("/new",async(req,res)=>{
     const title=req.body.bookName;
     const author=req.body.author;
